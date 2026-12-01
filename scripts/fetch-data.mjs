@@ -95,26 +95,78 @@ const github = await attempt('github', async () => {
     return { name: r.name, description: r.description, language: r.language, stars: r.stargazers_count, url: r.html_url, updated: r.pushed_at };
   });
 
-  // The contribution calendar is only available through GraphQL, which needs a token.
+  // Languages by size of code (bytes), like GitHub's "Most used languages" cards.
+  const bytes = {};
+  for (const r of own) {
+    try {
+      const langs = await getJson(r.languages_url, { headers: auth });
+      for (const [name, size] of Object.entries(langs)) bytes[name] = (bytes[name] || 0) + size;
+    } catch { /* skip a repo that fails */ }
+  }
+  const totalBytes = Object.values(bytes).reduce((a, b) => a + b, 0);
+  const languageShare = Object.entries(bytes)
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, size]) => ({ name, percent: Math.round((size / totalBytes) * 10000) / 100 }))
+    .filter((l) => l.percent >= 0.01)
+    .slice(0, 10);
+
+  // Contributions are only available through GraphQL, which needs a token.
   let contributions = previous.github?.contributions ?? null;
   if (process.env.GITHUB_TOKEN) {
-    const { data } = await getJson('https://api.github.com/graphql', {
-      method: 'POST',
-      headers: { ...auth, 'content-type': 'application/json' },
-      body: JSON.stringify({
-        query: `query($u: String!) { user(login: $u) { contributionsCollection { contributionCalendar {
-          totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } } } }`,
-        variables: { u: GITHUB_USER },
-      }),
-    });
-    const cal = data?.user?.contributionsCollection?.contributionCalendar;
-    if (cal) {
-      const levels = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-      contributions = {
-        total: cal.totalContributions,
-        weeks: cal.weeks.map((w) => w.contributionDays.map((d) => [d.date, d.contributionCount, levels[d.contributionLevel] ?? 0])),
-      };
+    const gql = async (query, variables) => {
+      const res = await getJson('https://api.github.com/graphql', {
+        method: 'POST',
+        headers: { ...auth, 'content-type': 'application/json' },
+        body: JSON.stringify({ query, variables }),
+      });
+      if (res.errors) throw new Error(res.errors[0].message);
+      return res.data;
+    };
+    const levels = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+    const dayQuery = `contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } }`;
+
+    // Last 12 months, for the heatmap.
+    const recent = (await gql(`query($u: String!) { user(login: $u) { contributionsCollection { ${dayQuery} } } }`, { u: GITHUB_USER }))
+      .user.contributionsCollection.contributionCalendar;
+
+    // Every year since the account was created, for the all-time total and streaks.
+    const years = (await gql(`query($u: String!) { user(login: $u) { contributionsCollection { contributionYears } } }`, { u: GITHUB_USER }))
+      .user.contributionsCollection.contributionYears;
+    const days = new Map();
+    for (const y of years) {
+      const cal = (await gql(`query($u: String!, $f: DateTime!, $t: DateTime!) { user(login: $u) {
+        contributionsCollection(from: $f, to: $t) { ${dayQuery} } } }`,
+      { u: GITHUB_USER, f: `${y}-01-01T00:00:00Z`, t: `${y}-12-31T23:59:59Z` })).user.contributionsCollection.contributionCalendar;
+      for (const w of cal.weeks) for (const d of w.contributionDays) days.set(d.date, d.contributionCount);
     }
+    const today = new Date().toISOString().slice(0, 10);
+    const list = [...days.entries()].filter(([d]) => d <= today).sort(([a], [b]) => a.localeCompare(b));
+    const total = list.reduce((s, [, n]) => s + n, 0);
+    const firstDay = list.find(([, n]) => n > 0)?.[0] ?? null;
+
+    let longest = { days: 0, start: null, end: null };
+    let run = { days: 0, start: null };
+    for (const [date, n] of list) {
+      if (n > 0) {
+        run = { days: run.days + 1, start: run.days ? run.start : date };
+        if (run.days > longest.days) longest = { days: run.days, start: run.start, end: date };
+      } else run = { days: 0, start: null };
+    }
+    // The current streak survives a day without contributions yet "today".
+    let i = list.length - 1;
+    if (i >= 0 && list[i][1] === 0) i--;
+    const current = { days: 0, start: null, end: i >= 0 ? list[i][0] : null };
+    while (i >= 0 && list[i][1] > 0) { current.days++; current.start = list[i][0]; i--; }
+    if (!current.days) current.end = null;
+
+    contributions = {
+      total,
+      since: firstDay,
+      lastYear: recent.totalContributions,
+      currentStreak: current,
+      longestStreak: longest,
+      weeks: recent.weeks.map((w) => w.contributionDays.map((d) => [d.date, d.contributionCount, levels[d.contributionLevel] ?? 0])),
+    };
   }
 
   return {
@@ -123,6 +175,7 @@ const github = await attempt('github', async () => {
     publicRepos: profile.public_repos,
     followers: profile.followers,
     languages: Object.entries(languageCount).sort((a, b) => b[1] - a[1]).map(([name, repos]) => ({ name, repos })),
+    languageShare,
     more,
     contributions,
   };

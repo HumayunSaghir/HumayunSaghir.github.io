@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T17:28:15.221Z",
+  "updatedAt": "2026-12-01T17:49:28.534Z",
   "leetcode": {
     "username": "Humayun8110",
     "url": "https://leetcode.com/u/Humayun8110/",
@@ -92,7 +92,7 @@
   "github": {
     "username": "HumayunSaghir",
     "url": "https://github.com/HumayunSaghir",
-    "publicRepos": 30,
+    "publicRepos": 31,
     "followers": 6,
     "languages": [
       {
@@ -109,11 +109,53 @@
       },
       {
         "name": "HTML",
-        "repos": 2
+        "repos": 3
       },
       {
         "name": "C++",
         "repos": 1
+      }
+    ],
+    "languageShare": [
+      {
+        "name": "JavaScript",
+        "percent": 66.4
+      },
+      {
+        "name": "CSS",
+        "percent": 8.07
+      },
+      {
+        "name": "Dart",
+        "percent": 7.91
+      },
+      {
+        "name": "EJS",
+        "percent": 7.4
+      },
+      {
+        "name": "C++",
+        "percent": 5.69
+      },
+      {
+        "name": "HTML",
+        "percent": 4.15
+      },
+      {
+        "name": "Shell",
+        "percent": 0.28
+      },
+      {
+        "name": "Dockerfile",
+        "percent": 0.05
+      },
+      {
+        "name": "Swift",
+        "percent": 0.03
+      },
+      {
+        "name": "Python",
+        "percent": 0.01
       }
     ],
     "more": [
@@ -167,7 +209,19 @@
       }
     ],
     "contributions": {
-      "total": 288,
+      "total": 1107,
+      "since": "2025-03-05",
+      "lastYear": 292,
+      "currentStreak": {
+        "days": 12,
+        "start": "2026-11-20",
+        "end": "2026-12-01"
+      },
+      "longestStreak": {
+        "days": 24,
+        "start": "2026-02-01",
+        "end": "2026-02-24"
+      },
       "weeks": [
         [
           [
@@ -405,7 +459,7 @@
           [
             "2026-01-13",
             6,
-            2
+            1
           ],
           [
             "2026-01-14",
@@ -1885,7 +1939,7 @@
           [
             "2026-10-20",
             6,
-            2
+            1
           ],
           [
             "2026-10-21",
@@ -1937,7 +1991,7 @@
           [
             "2026-10-30",
             6,
-            2
+            1
           ],
           [
             "2026-10-31",
@@ -1996,7 +2050,7 @@
           [
             "2026-11-10",
             6,
-            2
+            1
           ],
           [
             "2026-11-11",
@@ -2106,7 +2160,7 @@
           ],
           [
             "2026-12-01",
-            20,
+            24,
             4
           ]
         ]

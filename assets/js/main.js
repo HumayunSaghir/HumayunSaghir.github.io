@@ -145,6 +145,7 @@
   const LANG_COLORS = {
     JavaScript: '#f1e05a', TypeScript: '#3178c6', 'C++': '#f34b7d', C: '#555555', 'C#': '#178600', Java: '#b07219',
     Python: '#3572A5', EJS: '#a91e50', HTML: '#e34c26', CSS: '#663399', Shell: '#89e051',
+    Dart: '#00B4AB', Swift: '#F05138', Dockerfile: '#384d54', SCSS: '#c6538c', Go: '#00ADD8', PHP: '#4F5D95',
   };
 
   function setStat(key, value) {
@@ -205,9 +206,19 @@
 
   function renderGitHub(gh) {
     setStat('gh-repos', gh.publicRepos);
-    const heatTile = $('[data-hide-empty="contrib"]');
-    if (gh.contributions?.weeks?.length) {
-      setStat('gh-contrib', gh.contributions.total);
+    const c = gh.contributions;
+    if (c?.weeks?.length) {
+      setStat('gh-total', c.total);
+      const short = (iso) => { const d = new Date(`${iso}T00:00:00Z`); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`; };
+      const range = (st) => (st?.days ? `${short(st.start)} – ${short(st.end)}` : 'No active streak');
+      const fill = (key, text) => $$(`[data-fill="${key}"]`).forEach((n) => { n.textContent = text; });
+      if (c.since) {
+        const d = new Date(`${c.since}T00:00:00Z`);
+        fill('gh-since', `${['January','February','March','April','May','June','July','August','September','October','November','December'][d.getUTCMonth()]} ${d.getUTCFullYear()}`);
+        fill('gh-total-range', `${short(c.since)}, ${d.getUTCFullYear()} – Present`);
+      }
+      if (c.currentStreak) { setStat('gh-current', c.currentStreak.days); fill('gh-current-range', range(c.currentStreak)); }
+      if (c.longestStreak) { setStat('gh-longest', c.longestStreak.days); fill('gh-longest-range', range(c.longestStreak)); }
       const map = $('.heatmap');
       const cells = [];
       const first = gh.contributions.weeks[0][0];
@@ -224,9 +235,16 @@
       map.replaceChildren(...cells);
       const scroller = $('.heat-scroll');
       if (scroller) scroller.scrollLeft = scroller.scrollWidth;
-    } else if (heatTile) {
-      heatTile.hidden = true;
-      $$('[data-stat="gh-contrib"]').forEach((n) => n.closest('div, p')?.remove());
+    } else {
+      $$('[data-hide-empty="contrib"]').forEach((n) => { n.hidden = true; });
+    }
+
+    const bar = $('[data-fill="gh-lang-bar"]');
+    const legend = $('[data-fill="gh-lang-legend"]');
+    if (bar && legend && gh.languageShare?.length) {
+      const langs = gh.languageShare;
+      bar.replaceChildren(...langs.filter((l) => l.percent >= 0.3).map((l) => el('i', { style: `width:${l.percent}%;background:${LANG_COLORS[l.name] || '#888'}`, title: `${l.name} ${l.percent}%` })));
+      legend.replaceChildren(...langs.slice(0, 10).map((l) => el('li', { style: `--lc:${LANG_COLORS[l.name] || '#888'}` }, l.name, el('b', {}, `${l.percent.toFixed(2)}%`))));
     }
 
     const grid = $('[data-fill="gh-repos-grid"]');
