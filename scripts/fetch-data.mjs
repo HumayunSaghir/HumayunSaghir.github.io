@@ -17,7 +17,7 @@ const MORE_REPOS = [
   { name: 'Reader', tag: 'Full-stack · React', description: 'Book tracking and discovery platform with shelves, reviews, reading streaks and book clubs, built as a React single-page app.' },
   { name: 'Leetcode-Solutions', title: 'LeetCode Solutions', tag: 'DSA · C++', description: '200+ LeetCode solutions in C++, organised by problem type, with the approach behind each one.' },
   { name: 'Linux-Bootcamp', title: 'Linux Bootcamp', tag: 'DevOps', description: 'Hands-on guide to the Linux commands and tools used for development and running servers.' },
-  { name: 'Task-Management-System-Backend', title: 'Task Management API', tag: 'Backend · API', description: 'Task management REST API with JWT authentication and per-user access control.' },
+  { name: 'PeoplePerHourAlerts', title: 'PeoplePerHour Job Alerts', tag: 'Automation · Bot', description: 'Node.js bot that watches PeoplePerHour and sends every new job to WhatsApp within minutes, with the budget, client rating and a direct link.' },
   { name: 'aaxely', title: 'Aaxely', tag: 'Full-stack', description: 'URL shortener with user accounts, cookie-based sessions and custom short links.' },
   { name: 'User-Authentication-System', title: 'User Authentication System', tag: 'Security', description: 'Complete authentication workflow: registration, login, password encryption and protected routes.' },
   { name: 'Backend-with-Nodejs-Express-and-MongoDB', title: 'Backend Engineering Lab', tag: 'Backend', description: 'Hands-on backend projects covering REST APIs, MVC, authentication, authorization and security.' },
