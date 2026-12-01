@@ -68,8 +68,12 @@
     for (let y = 0; y < height; y += size + gap) {
       for (let x = 0; x < width; x += size + gap) {
         const r = rand();
-        const alpha = r > 0.97 ? 0.09 : r > 0.85 ? 0.05 : 0.022;
-        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+        // About 1 in 12 squares use GitHub's contribution greens, the rest stay grey.
+        if (r > 0.985) ctx.fillStyle = 'rgba(57,211,83,0.42)';       // brightest green
+        else if (r > 0.965) ctx.fillStyle = 'rgba(38,166,65,0.34)';
+        else if (r > 0.94) ctx.fillStyle = 'rgba(0,109,50,0.42)';
+        else if (r > 0.915) ctx.fillStyle = 'rgba(14,68,41,0.6)';    // darkest green
+        else ctx.fillStyle = `rgba(255,255,255,${r > 0.84 ? 0.05 : 0.022})`;
         ctx.fillRect(x, y, size, size);
       }
     }
