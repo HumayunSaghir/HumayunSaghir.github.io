@@ -11,14 +11,16 @@ const LEETCODE_USER = 'Humayun8110';
 const GITHUB_USER = 'HumayunSaghir';
 const MEDIUM_USER = 'hr3296726';
 
-// Repositories shown in the "More on GitHub" grid (the featured projects have their own section).
+// Repositories shown in the GitHub grid, with a short label and description for each card.
 const MORE_REPOS = [
-  'Leetcode-Solutions',
-  'GitPeek',
-  'Task-Management-System-Backend',
-  'User-Authentication-System',
-  'aaxely',
-  'PagePulse',
+  { name: 'ServiqoMain', title: 'Serviqo', tag: 'Full-stack · AI', description: 'AI-powered marketplace connecting households with nearby electricians and plumbers. Built at the AI Web Forge hackathon.' },
+  { name: 'Reader', tag: 'Full-stack · React', description: 'Book tracking and discovery platform with shelves, reviews, reading streaks and book clubs, built as a React single-page app.' },
+  { name: 'Leetcode-Solutions', title: 'LeetCode Solutions', tag: 'DSA · C++', description: '200+ LeetCode solutions in C++, organised by problem type, with the approach behind each one.' },
+  { name: 'Linux-Bootcamp', title: 'Linux Bootcamp', tag: 'DevOps', description: 'Hands-on guide to the Linux commands and tools used for development and running servers.' },
+  { name: 'Task-Management-System-Backend', title: 'Task Management API', tag: 'Backend · API', description: 'Task management REST API with JWT authentication and per-user access control.' },
+  { name: 'aaxely', title: 'Aaxely', tag: 'Full-stack', description: 'URL shortener with user accounts, cookie-based sessions and custom short links.' },
+  { name: 'User-Authentication-System', title: 'User Authentication System', tag: 'Security', description: 'Complete authentication workflow: registration, login, password encryption and protected routes.' },
+  { name: 'Backend-with-Nodejs-Express-and-MongoDB', title: 'Backend Engineering Lab', tag: 'Backend', description: 'Hands-on backend projects covering REST APIs, MVC, authentication, authorization and security.' },
 ];
 
 let previous = {};
@@ -90,9 +92,17 @@ const github = await attempt('github', async () => {
   for (const r of own) if (r.language) languageCount[r.language] = (languageCount[r.language] || 0) + 1;
 
   const byName = Object.fromEntries(own.map((r) => [r.name, r]));
-  const more = MORE_REPOS.filter((n) => byName[n]).map((n) => {
-    const r = byName[n];
-    return { name: r.name, description: r.description, language: r.language, stars: r.stargazers_count, url: r.html_url, updated: r.pushed_at };
+  const more = MORE_REPOS.filter((m) => byName[m.name]).map((m) => {
+    const r = byName[m.name];
+    return {
+      name: m.title || r.name.replace(/-/g, ' '),
+      tag: m.tag,
+      description: m.description || r.description,
+      language: r.language,
+      stars: r.stargazers_count,
+      url: r.html_url,
+      updated: r.pushed_at,
+    };
   });
 
   // Languages by size of code (bytes), like GitHub's "Most used languages" cards.

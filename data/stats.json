@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T17:49:28.534Z",
+  "updatedAt": "2026-12-01T17:59:33.509Z",
   "leetcode": {
     "username": "Humayun8110",
     "url": "https://leetcode.com/u/Humayun8110/",
@@ -119,7 +119,7 @@
     "languageShare": [
       {
         "name": "JavaScript",
-        "percent": 66.4
+        "percent": 66.37
       },
       {
         "name": "CSS",
@@ -131,11 +131,11 @@
       },
       {
         "name": "EJS",
-        "percent": 7.4
+        "percent": 7.39
       },
       {
         "name": "C++",
-        "percent": 5.69
+        "percent": 5.68
       },
       {
         "name": "HTML",
@@ -147,7 +147,7 @@
       },
       {
         "name": "Dockerfile",
-        "percent": 0.05
+        "percent": 0.09
       },
       {
         "name": "Swift",
@@ -160,58 +160,82 @@
     ],
     "more": [
       {
-        "name": "Leetcode-Solutions",
-        "description": "A structured repository of LeetCode solutions covering a range of problem types",
+        "name": "Serviqo",
+        "tag": "Full-stack · AI",
+        "description": "AI-powered marketplace connecting households with nearby electricians and plumbers. Built at the AI Web Forge hackathon.",
+        "language": "JavaScript",
+        "stars": 0,
+        "url": "https://github.com/HumayunSaghir/ServiqoMain",
+        "updated": "2026-12-01T16:50:10Z"
+      },
+      {
+        "name": "Reader",
+        "tag": "Full-stack · React",
+        "description": "Book tracking and discovery platform with shelves, reviews, reading streaks and book clubs, built as a React single-page app.",
+        "language": "JavaScript",
+        "stars": 0,
+        "url": "https://github.com/HumayunSaghir/Reader",
+        "updated": "2026-10-19T23:13:09Z"
+      },
+      {
+        "name": "LeetCode Solutions",
+        "tag": "DSA · C++",
+        "description": "200+ LeetCode solutions in C++, organised by problem type, with the approach behind each one.",
         "language": "C++",
         "stars": 0,
         "url": "https://github.com/HumayunSaghir/Leetcode-Solutions",
         "updated": "2026-07-18T18:58:34Z"
       },
       {
-        "name": "GitPeek",
-        "description": "A mini project that lets you peek into any GitHub profile, fetching data with classic AJAX (XMLHttpRequest) and rendering it dynamically.",
-        "language": "JavaScript",
-        "stars": 0,
-        "url": "https://github.com/HumayunSaghir/GitPeek",
-        "updated": "2026-11-01T18:48:27Z"
+        "name": "Linux Bootcamp",
+        "tag": "DevOps",
+        "description": "Hands-on guide to the Linux commands and tools used for development and running servers.",
+        "language": null,
+        "stars": 1,
+        "url": "https://github.com/HumayunSaghir/Linux-Bootcamp",
+        "updated": "2026-03-24T19:51:26Z"
       },
       {
-        "name": "Task-Management-System-Backend",
-        "description": "A robust backend application for task management with JWT-based authentication and user-specific access control. EJS templates allow seamless testing of API endpoints and visualization of task data for developers.",
+        "name": "Task Management API",
+        "tag": "Backend · API",
+        "description": "Task management REST API with JWT authentication and per-user access control.",
         "language": "EJS",
         "stars": 0,
         "url": "https://github.com/HumayunSaghir/Task-Management-System-Backend",
         "updated": "2026-10-16T20:39:58Z"
       },
       {
-        "name": "User-Authentication-System",
-        "description": "This project implements a User Authentication System with features such as user registration, login, password encryption, and authentication handling. It is designed to showcase secure backend authentication workflows commonly used in modern web applications.",
-        "language": "JavaScript",
-        "stars": 0,
-        "url": "https://github.com/HumayunSaghir/User-Authentication-System",
-        "updated": "2026-03-10T18:52:41Z"
-      },
-      {
-        "name": "aaxely",
-        "description": "A full-stack URL shortening application built with Node.js, Express, and MongoDB. Features user authentication, cookie-based sessions, custom short links management, and a modern dark-themed UI with EJS templating.",
+        "name": "Aaxely",
+        "tag": "Full-stack",
+        "description": "URL shortener with user accounts, cookie-based sessions and custom short links.",
         "language": "EJS",
         "stars": 0,
         "url": "https://github.com/HumayunSaghir/aaxely",
         "updated": "2026-05-18T15:43:32Z"
       },
       {
-        "name": "PagePulse",
-        "description": "BookNest is a full-stack book review platform where readers can discover books, write reviews, rate books, and explore community opinions. Built with Node.js, Express, EJS, MongoDB, and JWT authentication, it showcases MVC architecture, CRUD operations, RESTful routing, secure authentication, and API integration.",
-        "language": "EJS",
+        "name": "User Authentication System",
+        "tag": "Security",
+        "description": "Complete authentication workflow: registration, login, password encryption and protected routes.",
+        "language": "JavaScript",
         "stars": 0,
-        "url": "https://github.com/HumayunSaghir/PagePulse",
-        "updated": "2026-07-19T20:20:20Z"
+        "url": "https://github.com/HumayunSaghir/User-Authentication-System",
+        "updated": "2026-03-10T18:52:41Z"
+      },
+      {
+        "name": "Backend Engineering Lab",
+        "tag": "Backend",
+        "description": "Hands-on backend projects covering REST APIs, MVC, authentication, authorization and security.",
+        "language": "JavaScript",
+        "stars": 0,
+        "url": "https://github.com/HumayunSaghir/Backend-with-Nodejs-Express-and-MongoDB",
+        "updated": "2026-11-30T16:36:57Z"
       }
     ],
     "contributions": {
-      "total": 1107,
+      "total": 1108,
       "since": "2025-03-05",
-      "lastYear": 292,
+      "lastYear": 293,
       "currentStreak": {
         "days": 12,
         "start": "2026-11-20",
@@ -2160,7 +2184,7 @@
           ],
           [
             "2026-12-01",
-            24,
+            25,
             4
           ]
         ]

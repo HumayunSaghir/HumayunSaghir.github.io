@@ -80,6 +80,9 @@
   let resizeTimer;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(redraw, 150); });
 
+  /* Stagger order for the tool icons */
+  $$('.tools li').forEach((li, i) => li.style.setProperty('--i', i));
+
   /* ---------- Reveal on scroll ---------- */
   const revealEls = $$('.reveal');
   if (reduceMotion || !('IntersectionObserver' in window)) {
@@ -249,14 +252,35 @@
 
     const grid = $('[data-fill="gh-repos-grid"]');
     if (grid && gh.more?.length) {
-      grid.replaceChildren(...gh.more.map((r) => {
-        const card = el('a', { class: 'tile repo', href: r.url, target: '_blank', rel: 'noopener' },
-          el('div', { class: 'repo-top' }, el('h3', {}, r.name.replace(/-/g, ' ')), arrowIcon()),
+      grid.replaceChildren(...gh.more.map((r, i) => {
+        const updated = r.updated ? (() => { const d = new Date(r.updated); return `Updated ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; })() : null;
+        const card = el('a', { class: 'tile repo', href: r.url, target: '_blank', rel: 'noopener', style: `--i:${i}` },
+          el('div', { class: 'repo-top' },
+            el('span', { class: 'repo-tag' }, r.tag || 'Project'),
+            el('span', { class: 'repo-go' }, arrowIcon())),
+          el('h3', {}, r.name),
           el('p', {}, r.description || 'Source code on GitHub.'),
-          r.language ? el('span', { class: 'lang', style: `--lc:${LANG_COLORS[r.language] || '#888'}` }, r.language) : null,
+          el('div', { class: 'repo-foot' },
+            r.language ? el('span', { class: 'lang', style: `--lc:${LANG_COLORS[r.language] || '#888'}` }, r.language) : el('span', { class: 'lang', style: '--lc:#6b6b72' }, 'Docs'),
+            r.stars ? el('span', { class: 'stars' }, `★ ${r.stars}`) : null,
+            updated ? el('span', { class: 'updated-at' }, updated) : null),
         );
+        // Spotlight that follows the cursor
+        card.addEventListener('pointermove', (e) => {
+          const box = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - box.left}px`);
+          card.style.setProperty('--my', `${e.clientY - box.top}px`);
+        });
         return card;
       }));
+      // Cards rise in one after another when the grid scrolls into view
+      if (reduceMotion || !('IntersectionObserver' in window)) grid.classList.add('in');
+      else {
+        const gio = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) { grid.classList.add('in'); gio.disconnect(); }
+        }, { threshold: 0.12 });
+        gio.observe(grid);
+      }
     }
   }
 
@@ -271,7 +295,7 @@
     )));
   }
 
-  fetch('data/stats.json', { cache: 'no-cache' })
+  fetch(`data/stats.json?t=${Date.now()}`, { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
     .then((data) => {
       if (data.leetcode) renderLeetCode(data.leetcode);

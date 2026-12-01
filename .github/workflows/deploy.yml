@@ -35,6 +35,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         continue-on-error: true # the committed data/stats.json is used if a source is down
 
+      - name: Version CSS and JS so browsers load the latest files
+        run: sed -i "s/?v=dev/?v=${GITHUB_SHA::8}/g" index.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
